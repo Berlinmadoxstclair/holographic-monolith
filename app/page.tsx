@@ -705,10 +705,11 @@ export default function Home() {
             {/* QR Curtain */}
             <div className={`qr-curtain ${showQR ? 'active' : ''}`}>
               <div className="qr-code-container">
-                {/* We'll generate QR code here - for now, placeholder */}
-                <div style={{ width: '200px', height: '200px', background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', color: '#333' }}>
-                  QR Code<br/>Will Generate<br/>When Deployed
-                </div>
+                <img 
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://links.berlinstclair.com"
+                  alt="QR Code"
+                  style={{ width: '200px', height: '200px', background: 'white', padding: '10px', borderRadius: '8px' }}
+                />
               </div>
               <div className="qr-text">Scan to Visit</div>
             </div>
