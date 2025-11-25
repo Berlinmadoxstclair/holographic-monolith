@@ -180,6 +180,9 @@ export default function Home() {
           filter: contrast(1.05) saturate(1.15) brightness(1.02);
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         .aura-orb {
@@ -204,18 +207,60 @@ export default function Home() {
 
         .monolith {
           width: 100vw;
-          max-width: 520px;
+          max-width: 600px;
           background: var(--glass);
           backdrop-filter: blur(40px) saturate(1.3); 
           -webkit-backdrop-filter: blur(40px) saturate(1.3);
           border: 1px solid rgba(255,255,255,0.08);
-          border-radius: 2px;
+          border-radius: 16px;
           display: flex;
           flex-direction: column;
-          padding: 2rem 2rem;
+          padding: 2.5rem 2.5rem;
           box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 0 20px 50px rgba(0,0,0,0.5);
           position: relative;
           overflow: hidden;
+          transition: box-shadow 0.5s var(--ease), border-color 0.5s var(--ease);
+        }
+
+        .monolith::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="3.5" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+          opacity: 0.03;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        .monolith::after {
+          content: '';
+          position: absolute;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          background: radial-gradient(circle, rgba(224,222,219,0.08) 0%, transparent 50%);
+          opacity: 0;
+          transition: opacity 0.8s var(--ease);
+          pointer-events: none;
+          z-index: 2;
+        }
+
+        .monolith:hover::after {
+          opacity: 1;
+        }
+
+        .monolith:hover {
+          box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(74,95,71,0.15);
+          border-color: rgba(255,255,255,0.12);
+        }
+
+        .monolith > * {
+          position: relative;
+          z-index: 3;
         }
 
         .artifact-container {
@@ -490,7 +535,9 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           padding: 2rem;
-          z-index: 15;
+          z-index: 30;
+          border-radius: 16px;
+          overflow: hidden;
         }
 
         .qr-curtain.active {
@@ -547,13 +594,14 @@ export default function Home() {
           .monolith { 
             width: 100%; 
             max-width: 100%;
-            max-height: 92vh;
+            max-height: 100vh;
             border: none;
             border-left: 1px solid rgba(255,255,255,0.08);
             border-right: 1px solid rgba(255,255,255,0.08);
             padding: 1.5rem 1.5rem;
             margin: 0;
             overflow-y: auto;
+            overflow-x: hidden;
             border-radius: 0;
           }
           .artifact { 
@@ -593,6 +641,9 @@ export default function Home() {
             /* Extra vibrancy on mobile */
             filter: contrast(1.08) saturate(1.2) brightness(1.03);
           }
+          .qr-curtain {
+            border-radius: 0;
+          }
         }
       `}</style>
 
@@ -600,7 +651,7 @@ export default function Home() {
       <div className="noise" />
       <div className="cursor-dot" ref={cursorRef} />
 
-      <div className="container-wrapper" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', padding: '1rem 0' }}>
+      <div className="container-wrapper" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', maxHeight: '100vh', padding: '0', overflow: 'hidden' }}>
         <div className="tilt-wrapper" ref={tiltCardRef}>
           <div className="monolith">
             
